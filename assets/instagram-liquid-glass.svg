@@ -71,7 +71,7 @@
     </g>
   </g>
   <use xlink:href="#instagram-button" class="edge" fill="none" stroke="url(#instagram-sides)" stroke-width="2.5"/>
-  <g transform="translate(256 256) scale(0.665) translate(-256 -256)">
+  <g transform="translate(256 256) scale(0.6118) translate(-256 -256)">
     <use xlink:href="#instagram-glyph" class="reflection" y="5" fill="white" opacity=".85"/>
     <use xlink:href="#instagram-glyph" fill="url(#instagram-ink)"/>
   </g>
