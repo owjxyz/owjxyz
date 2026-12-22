@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256" role="img" aria-label="Mail">
+  <title>Mail</title>
+  <defs>
+    <path id="mail-tile" d="M91 12H165C193 12 207 14 219 22Q234 32 240 51C243 61 244 74 244 91V165C244 193 242 207 234 219Q224 234 205 240C195 243 182 244 165 244H91C63 244 49 242 37 234Q22 224 16 205C13 195 12 182 12 165V91C12 63 14 49 22 37Q32 22 51 16C61 13 74 12 91 12Z"/>
+    <clipPath id="mail-glass"><use xlink:href="#mail-tile"/></clipPath>
+    <linearGradient id="mail-body" x1=".55" y1="0" x2=".45" y2="1">
+      <stop stop-color="#0453f4"/>
+      <stop offset=".52" stop-color="#007fff"/>
+      <stop offset="1" stop-color="#26c7ff"/>
+    </linearGradient>
+    <!-- Send Message clear coat: absorption bands, side walls and two rim widths. -->
+    <linearGradient id="mail-coat" x2="0" y2="1">
+      <stop stop-color="#9da4aa"/>
+      <stop offset=".1" stop-color="#959ca3"/>
+      <stop offset=".35" stop-color="#aab1b8"/>
+      <stop offset=".46" stop-color="#a8afb6"/>
+      <stop offset=".58" stop-color="#949ba2"/>
+      <stop offset=".695" stop-color="#7c838a"/>
+      <stop offset=".81" stop-color="#949ba2"/>
+      <stop offset=".94" stop-color="#a9b0b7"/>
+    </linearGradient>
+    <linearGradient id="mail-wall">
+      <stop stop-color="#0a1320" stop-opacity=".22"/>
+      <stop offset=".2" stop-color="#0a1320" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#0a1320" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0a1320" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="mail-rim" x1=".12" y1="0" x2=".88" y2="1">
+      <stop stop-color="#fff" stop-opacity=".93"/>
+      <stop offset=".15" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".64" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".84" stop-color="#fff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="mail-broad" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="mail-narrow" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <filter id="mail-lift" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#004acb" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <use xlink:href="#mail-tile" transform="translate(128 134) scale(.945) translate(-128 -128)" fill="#0a101a" opacity=".21" filter="url(#mail-broad)"/>
+  <g opacity=".95">
+    <use xlink:href="#mail-tile" fill="url(#mail-body)"/>
+  </g>
+  <use xlink:href="#mail-tile" fill="url(#mail-coat)" opacity=".1412"/>
+  <g clip-path="url(#mail-glass)" fill="none">
+    <use xlink:href="#mail-tile" stroke="url(#mail-wall)" stroke-width="12" filter="url(#mail-narrow)"/>
+    <use xlink:href="#mail-tile" stroke="url(#mail-rim)" stroke-width="29" opacity=".17" transform="translate(128 128) scale(.81) translate(-128 -128)" filter="url(#mail-broad)"/>
+    <use xlink:href="#mail-tile" stroke="url(#mail-rim)" stroke-width="8" opacity=".47" transform="translate(128 128) scale(.956) translate(-128 -128)" filter="url(#mail-narrow)"/>
+    <use xlink:href="#mail-tile" stroke="url(#mail-rim)" stroke-width="2.9" transform="translate(128 128) scale(.971) translate(-128 -128)"/>
+  </g>
+  <use xlink:href="#mail-tile" fill="none" stroke="url(#mail-wall)" stroke-width="1.6"/>
+  <g fill="#fff" filter="url(#mail-lift)">
+    <path d="M67 73H189Q197 73 201 79L137 131Q128 138 119 131L55 79Q59 73 67 73Z
+      M51 89L99 128 51 170Z M205 89V170L157 128Z
+      M55 179L107 135 113 140Q128 152 143 140L149 135 201 179Q197 184 189 184H67Q59 184 55 179Z"/>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256" role="img" aria-label="LinkedIn">
+  <title>LinkedIn</title>
+  <defs>
+    <path id="linkedin-tile" d="M91 12H165C193 12 207 14 219 22Q234 32 240 51C243 61 244 74 244 91V165C244 193 242 207 234 219Q224 234 205 240C195 243 182 244 165 244H91C63 244 49 242 37 234Q22 224 16 205C13 195 12 182 12 165V91C12 63 14 49 22 37Q32 22 51 16C61 13 74 12 91 12Z"/>
+    <clipPath id="linkedin-glass"><use xlink:href="#linkedin-tile"/></clipPath>
+    <linearGradient id="linkedin-body" x1=".55" y1="0" x2=".45" y2="1">
+      <stop stop-color="#1582dc"/>
+      <stop offset=".52" stop-color="#0a66c2"/>
+      <stop offset="1" stop-color="#004c9f"/>
+    </linearGradient>
+    <!-- Send Message clear coat: absorption bands, side walls and two rim widths. -->
+    <linearGradient id="linkedin-coat" x2="0" y2="1">
+      <stop stop-color="#9da4aa"/>
+      <stop offset=".1" stop-color="#959ca3"/>
+      <stop offset=".35" stop-color="#aab1b8"/>
+      <stop offset=".46" stop-color="#a8afb6"/>
+      <stop offset=".58" stop-color="#949ba2"/>
+      <stop offset=".695" stop-color="#7c838a"/>
+      <stop offset=".81" stop-color="#949ba2"/>
+      <stop offset=".94" stop-color="#a9b0b7"/>
+    </linearGradient>
+    <linearGradient id="linkedin-wall">
+      <stop stop-color="#0a1320" stop-opacity=".22"/>
+      <stop offset=".2" stop-color="#0a1320" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#0a1320" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0a1320" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="linkedin-rim" x1=".12" y1="0" x2=".88" y2="1">
+      <stop stop-color="#fff" stop-opacity=".93"/>
+      <stop offset=".15" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset=".64" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".84" stop-color="#fff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="linkedin-broad" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="linkedin-narrow" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <filter id="linkedin-lift" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#002867" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <use xlink:href="#linkedin-tile" transform="translate(128 134) scale(.945) translate(-128 -128)" fill="#0a101a" opacity=".21" filter="url(#linkedin-broad)"/>
+  <g opacity=".95">
+    <use xlink:href="#linkedin-tile" fill="url(#linkedin-body)"/>
+  </g>
+  <use xlink:href="#linkedin-tile" fill="url(#linkedin-coat)" opacity=".1412"/>
+  <g clip-path="url(#linkedin-glass)" fill="none">
+    <use xlink:href="#linkedin-tile" stroke="url(#linkedin-wall)" stroke-width="12" filter="url(#linkedin-narrow)"/>
+    <use xlink:href="#linkedin-tile" stroke="url(#linkedin-rim)" stroke-width="29" opacity=".17" transform="translate(128 128) scale(.81) translate(-128 -128)" filter="url(#linkedin-broad)"/>
+    <use xlink:href="#linkedin-tile" stroke="url(#linkedin-rim)" stroke-width="8" opacity=".47" transform="translate(128 128) scale(.956) translate(-128 -128)" filter="url(#linkedin-narrow)"/>
+    <use xlink:href="#linkedin-tile" stroke="url(#linkedin-rim)" stroke-width="2.9" transform="translate(128 128) scale(.971) translate(-128 -128)"/>
+  </g>
+  <use xlink:href="#linkedin-tile" fill="none" stroke="url(#linkedin-wall)" stroke-width="1.6"/>
+  <g fill="#fff" filter="url(#linkedin-lift)">
+    <path transform="translate(128 128) scale(1.68) translate(-61.44 -61.15)" d="M49.19,47.41H64.72v8h.22c2.17-3.88,7.45-8,15.34-8,16.39,0,19.42,10.2,19.42,23.47V98.94H83.51V74c0-5.71-.12-13.06-8.42-13.06s-9.72,6.21-9.72,12.65v25.4H49.19V47.41ZM40,31.79a8.42,8.42,0,1,1-8.42-8.42A8.43,8.43,0,0,1,40,31.79ZM23.18,47.41H40V98.94H23.18V47.41Z"/>
+  </g>
+</svg>
