@@ -71,7 +71,7 @@
     </g>
   </g>
   <use xlink:href="#mail-button" class="edge" fill="none" stroke="url(#mail-sides)" stroke-width="2.5"/>
-  <g transform="translate(256 256) scale(0.75) translate(-256 -256)">
+  <g transform="translate(256 256) scale(0.7125) translate(-256 -256)">
     <use xlink:href="#mail-glyph" class="reflection" y="5" fill="white" opacity=".85"/>
     <use xlink:href="#mail-glyph" fill="url(#mail-ink)"/>
   </g>
