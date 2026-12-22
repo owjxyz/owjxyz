@@ -71,7 +71,7 @@
     </g>
   </g>
   <use xlink:href="#linkedin-button" class="edge" fill="none" stroke="url(#linkedin-sides)" stroke-width="2.5"/>
-  <g transform="translate(256 256) scale(0.5) translate(-256 -256)">
+  <g transform="translate(256 256) scale(0.70) translate(-256 -256)">
     <use xlink:href="#linkedin-glyph" class="reflection" y="5" fill="white" opacity=".85"/>
     <use xlink:href="#linkedin-glyph" fill="url(#linkedin-ink)"/>
   </g>
