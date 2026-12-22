@@ -1,63 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 256 256" role="img" aria-label="Mail">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Mail">
   <title>Mail</title>
+  <style>
+    svg { color: #161616 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #fff }
+      .edge { stroke: #fff; stroke-opacity: .18 }
+      .shine { opacity: .68 }
+      .reflection { opacity: .36 }
+    }
+  </style>
   <defs>
-    <path id="mail-tile" d="M91 12H165C193 12 207 14 219 22Q234 32 240 51C243 61 244 74 244 91V165C244 193 242 207 234 219Q224 234 205 240C195 243 182 244 165 244H91C63 244 49 242 37 234Q22 224 16 205C13 195 12 182 12 165V91C12 63 14 49 22 37Q32 22 51 16C61 13 74 12 91 12Z"/>
-    <clipPath id="mail-glass"><use xlink:href="#mail-tile"/></clipPath>
-    <linearGradient id="mail-body" x1=".55" y1="0" x2=".45" y2="1">
-      <stop stop-color="#0453f4"/>
-      <stop offset=".52" stop-color="#007fff"/>
-      <stop offset="1" stop-color="#26c7ff"/>
+    <path id="mail-button" d="M182 30H330C385 30 413 34 435 49Q463 68 474 104C480 123 482 149 482 182V330C482 385 478 413 463 435Q444 463 408 474C389 480 363 482 330 482H182C127 482 99 478 77 463Q49 444 38 408C32 389 30 363 30 330V182C30 127 34 99 49 77Q68 49 104 38C123 32 149 30 182 30Z"/>
+    <clipPath id="mail-inside"><use xlink:href="#mail-button"/></clipPath>
+    <mask id="mail-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="white"/>
+      <use xlink:href="#mail-button" fill="black"/>
+    </mask>
+    <linearGradient id="mail-glass" x2="0" y2="1">
+      <stop stop-color="#aaa" stop-opacity=".14"/>
+      <stop offset=".11" stop-color="#888" stop-opacity=".15"/>
+      <stop offset=".34" stop-color="#bbb" stop-opacity=".13"/>
+      <stop offset=".51" stop-color="#aaa" stop-opacity=".14"/>
+      <stop offset=".69" stop-color="#777" stop-opacity=".16"/>
+      <stop offset=".83" stop-color="#aaa" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ccc" stop-opacity=".13"/>
     </linearGradient>
-    <!-- Send Message clear coat: absorption bands, side walls and two rim widths. -->
-    <linearGradient id="mail-coat" x2="0" y2="1">
-      <stop stop-color="#9da4aa"/>
-      <stop offset=".1" stop-color="#959ca3"/>
-      <stop offset=".35" stop-color="#aab1b8"/>
-      <stop offset=".46" stop-color="#a8afb6"/>
-      <stop offset=".58" stop-color="#949ba2"/>
-      <stop offset=".695" stop-color="#7c838a"/>
-      <stop offset=".81" stop-color="#949ba2"/>
-      <stop offset=".94" stop-color="#a9b0b7"/>
+    <linearGradient id="mail-sides">
+      <stop stop-opacity=".31"/>
+      <stop offset=".23" stop-opacity=".04"/>
+      <stop offset=".76" stop-opacity=".025"/>
+      <stop offset="1" stop-opacity=".29"/>
     </linearGradient>
-    <linearGradient id="mail-wall">
-      <stop stop-color="#0a1320" stop-opacity=".22"/>
-      <stop offset=".2" stop-color="#0a1320" stop-opacity="0"/>
-      <stop offset=".8" stop-color="#0a1320" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0a1320" stop-opacity=".22"/>
+    <linearGradient id="mail-glint" x1=".16" y1="0" x2=".84" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".16" stop-color="white" stop-opacity=".78"/>
+      <stop offset=".38" stop-color="white" stop-opacity=".12"/>
+      <stop offset=".61" stop-color="white" stop-opacity=".07"/>
+      <stop offset=".87" stop-color="white" stop-opacity=".92"/>
+      <stop offset="1" stop-color="white"/>
     </linearGradient>
-    <linearGradient id="mail-rim" x1=".12" y1="0" x2=".88" y2="1">
-      <stop stop-color="#fff" stop-opacity=".93"/>
-      <stop offset=".15" stop-color="#fff" stop-opacity=".28"/>
-      <stop offset=".42" stop-color="#fff" stop-opacity=".08"/>
-      <stop offset=".64" stop-color="#fff" stop-opacity=".06"/>
-      <stop offset=".84" stop-color="#fff" stop-opacity=".36"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    <linearGradient id="mail-ink" x2=".22" y2="1">
+      <stop stop-color="currentColor"/>
+      <stop offset=".45" stop-color="currentColor" stop-opacity=".86"/>
+      <stop offset="1" stop-color="currentColor"/>
     </linearGradient>
-    <filter id="mail-broad" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="10"/>
+    <filter id="mail-wide" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="14"/>
     </filter>
-    <filter id="mail-narrow" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="2.6"/>
+    <filter id="mail-fine" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4"/>
     </filter>
-    <filter id="mail-lift" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#004acb" flood-opacity=".32"/>
-    </filter>
+    <path id="mail-glyph" fill-rule="evenodd" d="
+    M 91 49.904 L 76 51.675 L 64 54.697 L 59 56.553 L 54 58.704 L 45 63.787 L 34 71.867 L 24.756 81 L 20.797 86 L 15.763 94 L 10.664 106 L 7.72 119 L 6.567 137 L 4.671 233 L 3.564 308 L 3.746 357 L 6.607 377 L 8.631 385 L 12.879 397 L 17.668 407 L 22.657 415 L 33 427.15 L 43 435.36 L 53 441.43 L 64 446.369 L 80 451.363 L 101 456.193 L 121 459.237 L 134 460.375 L 165 461.167 L 337 462.318 L 403 462.318 L 419 461.343 L 433 459.343 L 443 457.28 L 458 452.318 L 466 448.466 L 473 444.32 L 481 438.188 L 485 434.364 L 491.172 427 L 497.336 417 L 502.241 405 L 504.353 397 L 507.332 378 L 509.183 358 L 510.303 333 L 510.396 318 L 509.303 279 L 501.343 115 L 499.271 104 L 495.369 93 L 490.389 84 L 483 74.879 L 472 65.741 L 463 60.593 L 454 56.823 L 441 53.593 L 422 51.844 L 262 49.318 L 115 49.318 Z
+    M 215 266.491 L 65 404.761 L 60.508 409 L 60.289 410 L 68 414.43 L 78 418.407 L 88 421.299 L 102 424.325 L 131 428.311 L 165 430.156 L 287 430.375 L 411 429.75 L 422 429.276 L 436 427.254 L 443 425.096 L 447.576 422 L 297 268.917 L 296 268.267 L 295 268.799 L 277 285.382 L 268 292.188 L 261 295.42 L 257 296.372 L 252 296.448 L 247 295.381 L 244 294.076 L 238 290.277 Z
+    M 127 72.938 L 111 73.777 L 95 75.682 L 80 78.792 L 69.981 82 L 258 267.412 L 259.184 267 L 317 207.344 L 353.495 171 L 390 136.694 L 441 90.334 L 447.825 84 L 448.32 83 L 432 79.746 L 420 78.759 L 235 75.241 L 146 72.833 Z
+    M 47 97.281 L 41 103.205 L 36.567 110 L 33.787 118 L 32.885 125 L 31.288 201 L 28.72 279 L 29.685 327 L 31.661 351 L 33.741 362 L 36.737 373 L 41.75 387 L 44 391.786 L 148 291.298 L 167.096 272 L 194.378 243 L 194.242 242 L 193 240.77 L 49 98.633 Z
+    M 469 105.988 L 466 107.73 L 433 135.786 L 392 172.781 L 352.299 211 L 312.634 251 L 313 252.108 L 469 404.387 L 473.332 389 L 476.343 365 L 478.156 336 L 478.453 312 L 476.299 234 L 472.288 137 L 471.366 118 Z
+  "/>
   </defs>
-  <use xlink:href="#mail-tile" transform="translate(128 134) scale(.945) translate(-128 -128)" fill="#0a101a" opacity=".21" filter="url(#mail-broad)"/>
-  <g opacity=".95">
-    <use xlink:href="#mail-tile" fill="url(#mail-body)"/>
+  <g mask="url(#mail-outside)">
+    <use xlink:href="#mail-button" y="10" opacity=".17" filter="url(#mail-wide)"/>
   </g>
-  <use xlink:href="#mail-tile" fill="url(#mail-coat)" opacity=".1412"/>
-  <g clip-path="url(#mail-glass)" fill="none">
-    <use xlink:href="#mail-tile" stroke="url(#mail-wall)" stroke-width="12" filter="url(#mail-narrow)"/>
-    <use xlink:href="#mail-tile" stroke="url(#mail-rim)" stroke-width="29" opacity=".17" transform="translate(128 128) scale(.81) translate(-128 -128)" filter="url(#mail-broad)"/>
-    <use xlink:href="#mail-tile" stroke="url(#mail-rim)" stroke-width="8" opacity=".47" transform="translate(128 128) scale(.956) translate(-128 -128)" filter="url(#mail-narrow)"/>
-    <use xlink:href="#mail-tile" stroke="url(#mail-rim)" stroke-width="2.9" transform="translate(128 128) scale(.971) translate(-128 -128)"/>
+  <use xlink:href="#mail-button" fill="url(#mail-glass)"/>
+  <g clip-path="url(#mail-inside)" fill="none">
+    <use xlink:href="#mail-button" stroke="url(#mail-sides)" stroke-width="12" filter="url(#mail-fine)"/>
+    <g stroke="url(#mail-glint)" class="shine">
+      <use xlink:href="#mail-button" transform="translate(256 256) scale(.89) translate(-256 -256)" stroke-width="36" opacity=".32" filter="url(#mail-wide)"/>
+      <use xlink:href="#mail-button" transform="translate(256 256) scale(.962) translate(-256 -256)" stroke-width="14" opacity=".66" filter="url(#mail-fine)"/>
+      <use xlink:href="#mail-button" transform="translate(256 256) scale(.976) translate(-256 -256)" stroke-width="5"/>
+    </g>
   </g>
-  <use xlink:href="#mail-tile" fill="none" stroke="url(#mail-wall)" stroke-width="1.6"/>
-  <g fill="#fff" filter="url(#mail-lift)">
-    <path d="M67 73H189Q197 73 201 79L137 131Q128 138 119 131L55 79Q59 73 67 73Z
-      M51 89L99 128 51 170Z M205 89V170L157 128Z
-      M55 179L107 135 113 140Q128 152 143 140L149 135 201 179Q197 184 189 184H67Q59 184 55 179Z"/>
+  <use xlink:href="#mail-button" class="edge" fill="none" stroke="url(#mail-sides)" stroke-width="2.5"/>
+  <g transform="translate(256 256) scale(0.56) translate(-256 -256)">
+    <use xlink:href="#mail-glyph" class="reflection" y="5" fill="white" opacity=".85"/>
+    <use xlink:href="#mail-glyph" fill="url(#mail-ink)"/>
   </g>
 </svg>
